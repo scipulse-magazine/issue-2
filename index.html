@@ -1389,8 +1389,11 @@
   .acard .aimg img[src*="nourhan-toolkit.jpg"]{ object-position:center 30%; }
   /* Anastas quote poster is only 415px wide: never upscale it past its resolution */
   .art-figure.fig-narrow{ max-width:400px; margin-inline:auto; }
-  /* Our Planet II poster is 900×1118 (≈4/5): match the frame so its title is not edge-clipped */
-  .workcard img{ aspect-ratio:4/5; }
+  /* Our Planet II poster is 900×1118 (≈4/5): match the frame so its title is not edge-clipped.
+     The explicit height is load-bearing: the img carries width/height attributes, and the
+     height attribute acts as a CSS height hint that beats aspect-ratio when no CSS height is
+     set — without it the thumb stretched to its natural 1118px and wrecked the card layout. */
+  .workcard img{ aspect-ratio:4/5; height:130px; }
   /* Manga overview thumbs + story finale: bias the crop toward faces */
   .ov-thumb img{ object-position:center 30%; }
   .fin-card img{ object-position:center 30%; }
