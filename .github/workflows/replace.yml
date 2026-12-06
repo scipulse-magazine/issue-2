@@ -11,11 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Replace index.html with corrected build
+      - name: Replace index.html with final build
         run: |
           if [ -f scipulse-magazine.html ]; then mv -f scipulse-magazine.html index.html; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Fix image formatting and logos order" || echo "nothing to commit"
+          git commit -m "Full audit fixes, 5-stage maze, header logo" || echo "nothing to commit"
           git push
